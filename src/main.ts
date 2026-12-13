@@ -113,6 +113,26 @@ function initTabs(): void {
   }
 }
 
+function initContactForm(): void {
+  const form = document.querySelector<HTMLFormElement>('#ps-contact-form');
+  if (!form) return;
+  const stamp = form.querySelector<HTMLInputElement>('input[name="FFStamp"]');
+  const check = form.querySelector<HTMLInputElement>('input[name="FFCheck"]');
+  const elapsed = form.querySelector<HTMLInputElement>('input[name="FFElapsed"]');
+  if (!stamp || !check || !elapsed) return;
+  // Spam-filter stamp for the form handler: when the form loaded, plus a
+  // check digit, plus (on submit) how long the visitor spent on the form.
+  // The handler drops submissions with a missing/forged stamp, an instant
+  // submit, or the hidden honeypot field filled in.
+  const loadedAt = Date.now();
+  const stampSeconds = Math.floor(loadedAt / 1000);
+  stamp.value = String(stampSeconds);
+  check.value = String(((stampSeconds % 997) * 31 + 17) % 997);
+  form.addEventListener('submit', () => {
+    elapsed.value = String(Math.max(0, Math.round((Date.now() - loadedAt) / 1000)));
+  });
+}
+
 function initYear(): void {
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
@@ -122,6 +142,7 @@ initNav();
 initReveal();
 initTabs();
 initYear();
+initContactForm();
 const rally = initRally(reducedMotion);
 
 const hero = document.getElementById('top');

@@ -2480,6 +2480,52 @@ kbd {
   margin-bottom: 0.2em;
 }
 
+.contact-card__note {
+  margin: 0;
+  padding-top: 14px;
+  border-top: var(--border);
+}
+
+.contact-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+  text-align: left;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.contact-form input[type='text'],
+.contact-form input[type='email'],
+.contact-form textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--line);
+  background: var(--navy-700);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form .btn {
+  justify-self: start;
+}
+
 .contact-card__email {
   display: flex;
   flex-wrap: wrap;
