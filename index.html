@@ -752,11 +752,30 @@
           <address class="contact-card card">
             <p class="contact-card__name">RCI</p>
             <p>P.O. Box C<br />Ironia, NJ 07845</p>
-            <p class="contact-card__email">
-              <span class="contact-card__label">Email</span>
-              <span class="email-text">feyms@aol.com</span>
-              <a class="email-link" href="mailto:feyms@aol.com">Send email</a>
+            <p class="contact-card__note">
+              For enquiries or questions to Dr. Fey, please fill out the attached contact form.
             </p>
+            <form class="contact-form" id="ps-contact-form" method="post" action="https://rcicoins.com/ps-contact.asp">
+              <label>
+                Name
+                <input type="text" name="name" required autocomplete="name" />
+              </label>
+              <label>
+                Email
+                <input type="email" name="EmailAdd" required autocomplete="email" />
+              </label>
+              <label>
+                Message
+                <textarea name="Comments" rows="4" required></textarea>
+              </label>
+              <input type="hidden" name="FFStamp" value="" />
+              <input type="hidden" name="FFCheck" value="" />
+              <input type="hidden" name="FFElapsed" value="" />
+              <div style="display: none" aria-hidden="true">
+                <label>Website <input type="text" name="Website" value="" tabindex="-1" autocomplete="off" /></label>
+              </div>
+              <button class="btn btn--primary" type="submit">Send</button>
+            </form>
           </address>
         </div>
       </section>
